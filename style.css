@@ -44,6 +44,7 @@ body {
     transition: all 0.3s ease;
     position: relative;
     overflow: hidden;
+    max-width: 95vw;
 }
 
 .calculator::before {
@@ -299,36 +300,98 @@ body {
 }
 
 /* Responsive Design */
-@media (max-width: 480px) {
+@media (max-width: 768px) {
     .calculator {
-        width: 95%;
-        padding: 20px;
-        margin: 10px;
+        width: 95vw;
+        max-width: 95vw;
+        padding: 15px;
+        margin: 10px auto;
+        min-height: auto;
     }
     
     .title {
-        font-size: 1.2rem;
+        font-size: 1.1rem;
+        animation: none; /* Disable animation on mobile for performance */
+    }
+    
+    .title i {
+        animation: none; /* Disable icon animation on mobile */
     }
     
     .current-operand {
-        font-size: 2rem;
+        font-size: 1.8rem;
     }
     
     .btn {
-        min-height: 50px;
-        font-size: 1rem;
+        min-height: 45px;
+        font-size: 0.9rem;
+        transition: none; /* Disable transitions on mobile for performance */
+    }
+    
+    .btn:hover {
+        transform: none; /* Disable hover effects on mobile */
+        animation: none;
     }
     
     .btn-number {
-        font-size: 1.2rem;
+        font-size: 1rem;
     }
     
     .scientific-buttons {
         grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        min-height: auto;
+    }
+    
+    .basic-buttons {
+        gap: 8px;
+        min-height: auto;
     }
     
     .btn-function {
+        font-size: 0.8rem;
+    }
+    
+    .buttons-container {
+        min-height: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .calculator {
+        width: 98vw;
+        max-width: 98vw;
+        padding: 10px;
+        margin: 5px auto;
+    }
+    
+    .title {
+        font-size: 1rem;
+    }
+    
+    .current-operand {
+        font-size: 1.5rem;
+    }
+    
+    .btn {
+        min-height: 40px;
+        font-size: 0.8rem;
+    }
+    
+    .btn-number {
         font-size: 0.9rem;
+    }
+    
+    .btn-function {
+        font-size: 0.7rem;
+    }
+    
+    .scientific-buttons {
+        gap: 6px;
+    }
+    
+    .basic-buttons {
+        gap: 6px;
     }
 }
 

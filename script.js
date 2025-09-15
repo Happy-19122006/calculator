@@ -26,17 +26,32 @@ class Calculator {
         this.scientificModeBtn.addEventListener('click', () => this.switchToScientificMode());
         
         // Button event listeners
-        document.addEventListener('click', (e) => {
-            if (e.target.classList.contains('btn')) {
-                this.addButtonAnimation(e.target);
-                
-                if (e.target.dataset.number !== undefined) {
-                    this.inputNumber(e.target.dataset.number);
-                } else if (e.target.dataset.action) {
-                    this.performAction(e.target.dataset.action);
-                }
+        const handleButtonClick = (e) => {
+            console.log('Button click detected:', e.target);
+            // Check if clicked element or its parent is a button
+            let button = e.target;
+            while (button && !button.classList.contains('btn')) {
+                button = button.parentElement;
             }
-        });
+            
+            if (button && button.classList.contains('btn')) {
+                console.log('Button found:', button.textContent, 'Number:', button.dataset.number, 'Action:', button.dataset.action);
+                e.preventDefault();
+                this.addButtonAnimation(button);
+                
+                if (button.dataset.number !== undefined) {
+                    this.inputNumber(button.dataset.number);
+                } else if (button.dataset.action) {
+                    this.performAction(button.dataset.action);
+                }
+            } else {
+                console.log('No button found');
+            }
+        };
+        
+        // Add both click and touch events for better mobile support
+        document.addEventListener('click', handleButtonClick);
+        document.addEventListener('touchend', handleButtonClick);
         
         // Keyboard support
         document.addEventListener('keydown', (e) => {
@@ -45,10 +60,13 @@ class Calculator {
     }
     
     addButtonAnimation(button) {
-        button.classList.add('pressed');
-        setTimeout(() => {
-            button.classList.remove('pressed');
-        }, 200);
+        // Only add animation on desktop, skip on mobile for performance
+        if (window.innerWidth > 768) {
+            button.classList.add('pressed');
+            setTimeout(() => {
+                button.classList.remove('pressed');
+            }, 200);
+        }
     }
     
     handleKeyboardInput(e) {
@@ -96,20 +114,25 @@ class Calculator {
     }
     
     addModeTransition() {
-        const calculator = document.querySelector('.calculator');
-        calculator.style.opacity = '0.8';
-        setTimeout(() => {
-            calculator.style.opacity = '1';
-        }, 200);
+        // Only add transition on desktop, skip on mobile for performance
+        if (window.innerWidth > 768) {
+            const calculator = document.querySelector('.calculator');
+            calculator.style.opacity = '0.8';
+            setTimeout(() => {
+                calculator.style.opacity = '1';
+            }, 200);
+        }
     }
     
     inputNumber(number) {
+        console.log('Input number called:', number, 'Current:', this.currentOperand);
         if (this.waitingForOperand) {
             this.currentOperand = number;
             this.waitingForOperand = false;
         } else {
             this.currentOperand = this.currentOperand === '0' ? number : this.currentOperand + number;
         }
+        console.log('New current operand:', this.currentOperand);
         this.updateDisplay();
     }
     
@@ -406,11 +429,13 @@ class Calculator {
             this.previousOperandElement.textContent = '';
         }
         
-        // Simple display update
-        this.currentOperandElement.style.opacity = '0.7';
-        setTimeout(() => {
-            this.currentOperandElement.style.opacity = '1';
-        }, 100);
+        // Simple display update - only on desktop for performance
+        if (window.innerWidth > 768) {
+            this.currentOperandElement.style.opacity = '0.7';
+            setTimeout(() => {
+                this.currentOperandElement.style.opacity = '1';
+            }, 100);
+        }
     }
 }
 
